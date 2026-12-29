@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wintervorbereitung 2027 · USV Großschönau</title>
+<style>
+:root{--kamin:#8C2B1E;--kamin-hell:#F7EEEC;--text:#000;--mut:#555;--line:#E3E3E3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+header.kopf{position:fixed;top:0;left:0;right:0;height:64px;background:#fff;border-bottom:2px solid var(--kamin);display:flex;align-items:center;gap:12px;padding:0 16px;z-index:10}
+header.kopf img{height:44px;width:44px;object-fit:contain;flex:none}
+.titel{min-width:0}
+.titel h1{font-size:16px;margin:0;font-weight:700;line-height:1.2}
+.titel p{margin:2px 0 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:84px 16px 40px;max-width:640px;margin:0 auto}
+.wochenkopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pfeil{width:44px;height:44px;border:1.5px solid var(--kamin);background:#fff;color:var(--kamin);border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.pfeil:disabled{opacity:.3;cursor:default;border-color:var(--line);color:var(--mut)}
+.pfeil svg{width:20px;height:20px}
+.wochentext{text-align:center;min-width:0;flex:1}
+.wochentext .nr{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--kamin);font-weight:700}
+.wochentext h2{font-size:18px;margin:2px 0 0;line-height:1.25}
+.wochentext .datum{font-size:13px;color:var(--mut);margin-top:2px}
+.chip{display:inline-block;margin-top:8px;font-size:12px;color:#fff;background:var(--kamin);border-radius:999px;padding:3px 10px}
+.link-aktuell{margin-top:8px;font:inherit;font-size:12px;color:var(--kamin);background:#fff;border:1px solid var(--kamin);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:26px}
+.hinweis-upload{font-size:13px;color:var(--mut);margin:0 0 14px}
+.einheit{border:1px solid var(--line);border-left:4px solid var(--kamin);border-radius:6px;padding:14px;margin-bottom:14px;background:#fff}
+.einheit .tag{font-size:12px;font-weight:700;color:var(--kamin);text-transform:uppercase;letter-spacing:.06em}
+.einheit h3{margin:4px 0 2px;font-size:16px;line-height:1.3;text-wrap:balance}
+.einheit .typ{font-size:13px;color:var(--mut);margin:0}
+.einheit .ziel{margin:6px 0 0;font-size:14px}
+details.block{border-top:1px solid var(--line);margin-top:12px}
+details summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--kamin);font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details summary:focus-visible{outline:2px solid var(--kamin);outline-offset:2px}
+ul.ablauf{list-style:none;margin:0 0 4px;padding:0;font-size:14px}
+ul.ablauf li{position:relative;padding:4px 0 4px 16px}
+ul.ablauf li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;background:var(--kamin)}
+.hinweis-text{background:var(--kamin-hell);border-radius:4px;padding:8px 10px;font-size:13px;margin:8px 0 0}
+.hinweis-text strong{color:var(--kamin)}
+.selfies{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.selfies-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.selfies-kopf h4{font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:12px}
+.kachel{min-width:0}
+.kachel img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:var(--line)}
+.admin-entf{display:block;width:100%;margin-top:4px;font:inherit;font-size:12px;color:#8C2B1E;background:#fff;border:1px solid #8C2B1E;border-radius:6px;padding:4px 6px;cursor:pointer;min-height:30px}
+.admin-entf:focus-visible{outline:2px solid #8C2B1E;outline-offset:2px}
+.admin-leiste{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#8C2B1E;white-space:nowrap;flex:none}
+.admin-leiste[hidden]{display:none}
+.admin-leiste .btn{padding:5px 10px;min-height:30px;font-size:12px}
+#usvLogo{cursor:pointer}
+.admin-dlg{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:120;display:flex;align-items:center;justify-content:center;padding:24px}
+.admin-dlg[hidden]{display:none}
+.admin-box{width:100%;max-width:340px}
+.admin-box h2{font-size:18px;margin:0 0 16px}
+.admin-box label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.admin-box input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:6px;color:#000;background:#fff}
+.admin-box input:focus-visible{outline:2px solid #8C2B1E;outline-offset:2px}
+.admin-aktionen{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.kachel span{display:block;font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leer{font-size:13px;color:var(--mut);margin:0 0 12px}
+.btn{font:inherit;font-size:14px;font-weight:600;background:var(--kamin);color:#fff;border:1.5px solid var(--kamin);border-radius:6px;padding:9px 14px;min-height:40px;cursor:pointer}
+.btn.linie{background:#fff;color:var(--kamin)}
+.btn:disabled{background:#eee;border-color:#eee;color:#888;cursor:default}
+.btn:focus-visible,.pfeil:focus-visible,.link-aktuell:focus-visible,input:focus-visible,button.kachel-btn:focus-visible{outline:2px solid var(--kamin);outline-offset:2px}
+dialog{border:1px solid var(--line);border-radius:10px;padding:20px;width:min(92vw,400px);color:var(--text);background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{margin:0 0 4px;font-size:16px}
+dialog p.sub{margin:0 0 14px;font-size:13px;color:var(--mut)}
+dialog label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+dialog input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:6px;background:#fff;color:var(--text)}
+.verborgen{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.dateiwahl{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;color:var(--kamin);border:1.5px solid var(--kamin)}
+.dateiwahl:hover{background:var(--kamin-hell)}
+.verborgen:focus-visible + .dateiwahl{outline:2px solid var(--kamin);outline-offset:2px}
+.dateiname{display:block;font-size:13px;color:var(--mut);margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dateizeile{position:relative}
+.zuschnitt{margin:12px 0 4px}
+.zuschnitt[hidden]{display:none}
+.zu-hinweis{font-size:13px;color:var(--mut);margin:0 0 10px}
+.zu-stage{position:relative;overflow:hidden;margin:0 auto;background:#f2f2f2;touch-action:none;user-select:none}
+.zu-stage img{display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.zu-fenster{position:absolute;box-sizing:border-box;border:2px solid #8C2B1E;box-shadow:0 0 0 999px rgba(255,255,255,.72);cursor:move;touch-action:none}
+.zu-fenster:focus-visible{outline:2px solid #8C2B1E;outline-offset:2px}
+.zuschnitt label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.zuschnitt input[type=range]{width:100%;accent-color:#8C2B1E}
+.vorschau{display:none;width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:6px;margin:10px auto 0}
+.vorschau.an{display:block}
+.dialog-fuss{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.fehler{color:#8C2B1E;font-size:13px;margin:8px 0 0;min-height:0}
+.info{margin:24px 0 0;border-top:1px solid var(--line)}
+.info h2{font-size:15px;margin:0}
+.info ul{margin:8px 0 14px;padding-left:18px;font-size:14px}
+.info li{margin-bottom:4px}
+.info p{font-size:14px;margin:6px 0}
+
+#gate{position:fixed;inset:0;background:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate.zu{display:none}
+.gate-box{width:100%;max-width:340px;text-align:center}
+.gate-box img{width:120px;height:120px;object-fit:contain}
+.gate-box h1{font-size:20px;margin:16px 0 24px;line-height:1.25;text-wrap:balance}
+.gate-box label{display:block;text-align:left;font-size:13px;font-weight:600;margin-bottom:6px}
+.gate-box input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:6px;color:#000;background:#fff}
+.gate-box input:focus-visible{outline:2px solid var(--kamin);outline-offset:2px}
+.gate-box .btn{width:100%;margin-top:14px}
+.gate-fehler{color:#8C2B1E;font-size:13px;margin:10px 0 0;min-height:18px;text-align:left}
+.namensliste{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.namensliste li{border-bottom:1px solid var(--line)}
+.namensliste li:last-child{border-bottom:0}
+.namensoption{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 12px;min-height:40px;background:#fff;color:#000;border:0;cursor:pointer}
+.namensoption:hover{background:var(--kamin-hell)}
+.namensoption:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--kamin)}
+.namensoption.vergeben{color:#9a9a9a;background:#f2f2f2}
+.namensoption.aktiv{color:var(--kamin);font-weight:700}
+.leer-liste{padding:10px 12px;font-size:13px;color:var(--mut)}
+.info-vergeben{font-size:13px;color:var(--kamin);margin:8px 0 0}
+.neuer-name{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.neuer-name-zeile{display:flex;gap:8px;align-items:stretch}
+.neuer-name-zeile input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:6px;color:#000;background:#fff}
+dialog{max-height:90vh;overflow:auto}
+[hidden]{display:none !important}
+.ansicht{display:flex;border:1.5px solid var(--kamin);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.ansicht button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:9px 12px;min-height:40px;background:#fff;color:var(--kamin);border:0;cursor:pointer}
+.ansicht button[aria-pressed="true"]{background:var(--kamin);color:#fff}
+.ansicht button:focus-visible{outline:2px solid var(--kamin);outline-offset:-2px}
+.rang-kopf h2{font-size:18px;margin:0}
+.rang-kopf p{margin:2px 0 14px;font-size:13px;color:var(--mut)}
+.rang-hinweis{font-size:13px;color:var(--kamin);margin:0 0 12px}
+.rang-tabelle{width:100%;border-collapse:collapse;font-size:14px}
+.rang-tabelle th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+.rang-tabelle td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rang-tabelle .r{text-align:right;width:48px;font-variant-numeric:tabular-nums}
+.rang-name{font:inherit;font-size:14px;color:#000;background:none;border:0;padding:6px 0;min-height:32px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.rang-name:hover{color:var(--kamin)}
+.rang-name:focus-visible{outline:2px solid var(--kamin);outline-offset:2px}
+.fortschritt{display:flex;align-items:center;gap:8px;min-width:0}
+.balken{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:40px}
+.balken span{display:block;height:100%;background:var(--kamin)}
+.fortschritt .zahl{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;min-width:44px;text-align:right}
+#detailDialog{width:min(94vw,560px)}
+.detail-einheit{margin-bottom:16px}
+.detail-einheit h4{font-size:14px;margin:0 0 8px}
+.neuer-name input:disabled{background:#f2f2f2;color:#9a9a9a;border-color:#ddd;cursor:not-allowed}
+.neuer-name label.gesperrt{color:#9a9a9a}
+.auswahl-entfernen{margin-top:8px;font-size:13px;min-height:36px;padding:6px 12px}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-titel">
+  <form class="gate-box" id="gateForm" novalidate>
+    <img id="gateLogo" alt="USV Großschönau Logo">
+    <h1 id="gate-titel">Wintervorbereitung 2027</h1>
+    <label for="passwort">Passwort</label>
+    <input type="password" id="passwort" autocomplete="current-password" required>
+    <p class="gate-fehler" id="gateFehler" role="alert"></p>
+    <button type="submit" class="btn">Anmelden</button>
+  </form>
+</div>
+
+<header class="kopf">
+  <img id="usvLogo" src="data:image/png;base64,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" alt="USV Großschönau Logo">
+  <div class="titel">
+    <h1>Wintervorbereitung 2027</h1>
+    <p>Hobbyliga Waldviertel · 01.02. bis 28.03.2027</p>
+  </div>
+  <div class="admin-leiste" id="adminLeiste" hidden>
+    <span>ADMINBEREICH</span>
+    <button type="button" class="btn linie" id="adminVerlassen">verlassen</button>
+  </div>
+</header>
+<div id="adminDialog" class="admin-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitel">
+  <form class="admin-box" id="adminForm" novalidate>
+    <h2 id="adminTitel">Adminbereich</h2>
+    <label for="adminPw">Passwort</label>
+    <input type="password" id="adminPw" autocomplete="off">
+    <p class="gate-fehler" id="adminFehler" role="alert"></p>
+    <div class="admin-aktionen">
+      <button type="button" class="btn linie" id="adminAbbrechen">Abbrechen</button>
+      <button type="submit" class="btn">Anmelden</button>
+    </div>
+  </form>
+</div>
+
+<main>
+  <div class="ansicht" role="group" aria-label="Ansicht">
+    <button type="button" id="ansTraining" aria-pressed="true">Training</button>
+    <button type="button" id="ansRang" aria-pressed="false">Rangliste</button>
+  </div>
+  <nav class="wochenkopf training-only" aria-label="Wochennavigation">
+    <button class="pfeil" id="zurueck" aria-label="Vorherige Woche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="wochentext" aria-live="polite" id="wochentext"></div>
+    <button class="pfeil" id="weiter" aria-label="Nächste Woche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </nav>
+
+  <section id="einheiten" class="training-only" aria-label="Trainingseinheiten"></section>
+
+  <section class="info training-only">
+    <details class="block" open>
+      <summary>Tempo-Skala</summary>
+      <ul>
+        <li><strong>Locker:</strong> Unterhaltung problemlos möglich.</li>
+        <li><strong>Zügig:</strong> Einzelne Sätze möglich, keine längeren Gespräche. Anstrengend, aber kontrollierbar.</li>
+        <li><strong>Schnell:</strong> Nur noch einzelne Worte oder gar nichts.</li>
+      </ul>
+      <p>Keine Pace-Vorgaben. Die Steuerung erfolgt über Zeit, Distanz und Pausen. Wer eine Vorgabe nicht durchhält, verkürzt den Block um etwa ein Drittel oder reduziert die Wiederholungen. Die Pausen bleiben gleich.</p>
+    </details>
+    <details class="block">
+      <summary>Trainingstage (Vorschlag)</summary>
+      <ul>
+        <li>Dienstag, Einheit 1, 19:00 Uhr</li>
+        <li>Donnerstag, Einheit 2, 19:00 Uhr</li>
+        <li>Alternativ Montag und Mittwoch, der Abstand bleibt gleich.</li>
+      </ul>
+    </details>
+    <details class="block">
+      <summary>Warm-up (10 Min. vor jeder Einheit)</summary>
+      <ul>
+        <li>5 Min. lockeres Laufen, danach Mobilisation: Knie- und Hüftkreisen, Ausfallschritte, Fußgelenke</li>
+        <li>Lauf-ABC: Anfersen, Knieheben, Hopserlauf, je 2 x 20 m</li>
+        <li>2 Steigerungen zu 10 Sek.</li>
+      </ul>
+      <p><a href="https://www.youtube.com/watch?v=sFjBf-N0rLg" target="_blank" rel="noopener">Video: 5 Min. Dehnen/Stretching für Läufer, Warm-up vor dem Joggen</a></p>
+    </details>
+    <details class="block">
+      <summary>Cool-down (5 bis 10 Min. nach jeder Einheit)</summary>
+      <ul>
+        <li>3 bis 5 Min. leichtes Laufen mit Richtungswechseln, locker auslaufen</li>
+        <li>Statisches Dehnen, je Übung 30 Sek.: Wade, Oberschenkel vorne und hinten, Hüfte, Leiste</li>
+      </ul>
+      <p><a href="https://www.youtube.com/watch?v=h1LJk0OGsKU" target="_blank" rel="noopener">Video: 8 Min. Dehnen nach dem Laufen, Cool-down für Läufer</a></p>
+    </details>
+    <details class="block">
+      <summary>Umsetzungshinweise</summary>
+      <ul>
+        <li><strong>Ausgefallene Einheit:</strong> Nicht nachholen, in der Folgewoche mit der geplanten Einheit weitermachen.</li>
+        <li><strong>Kurzvariante bei Zeitmangel:</strong> Warm-up 5 Min., halbe Wiederholungszahl bzw. halbe Dauerlaufzeit, Cool-down 5 Min.</li>
+        <li><strong>Leistungsunterschiede:</strong> Ein gemeinsamer Ablauf, individuelle Blocklänge. Abweichungen werden über Umfang oder Wiederholungen geregelt, nicht über das Tempo.</li>
+        <li><strong>Erkältung, Schmerzen, auffällige Erschöpfung:</strong> Einheit streichen, bei anhaltenden Beschwerden ärztlich abklären.</li>
+      </ul>
+    </details>
+  </section>
+<section id="rangliste" class="rang-ansicht" hidden aria-labelledby="rang-titel">
+    <div class="rang-kopf">
+      <h2 id="rang-titel">Rangliste</h2>
+      <p id="rangStand"></p>
+    </div>
+    <p class="rang-hinweis" id="rangHinweis" hidden></p>
+    <table class="rang-tabelle">
+      <thead>
+        <tr><th class="r" scope="col">Rang</th><th scope="col">Name</th><th scope="col">Einheiten</th></tr>
+      </thead>
+      <tbody id="rangBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<dialog id="detailDialog" aria-labelledby="detail-titel">
+  <div>
+    <h3 id="detail-titel"></h3>
+    <p class="sub" id="detail-sub"></p>
+  </div>
+  <div id="detail-inhalt"></div>
+  <div class="dialog-fuss">
+    <button type="button" class="btn linie" id="detailSchliessen">Schließen</button>
+  </div>
+</dialog>
+<dialog id="dialog" aria-labelledby="dlg-titel">
+  <form id="uploadForm" method="dialog" novalidate>
+    <h3 id="dlg-titel">Training absolviert</h3>
+    <p class="sub" id="dlg-sub"></p>
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Name suchen" autocomplete="off" aria-controls="namensliste">
+    <button type="button" class="btn linie auswahl-entfernen" id="auswahlEntfernen" hidden>Auswahl entfernen</button>
+    <ul class="namensliste" id="namensliste" aria-label="Namen"></ul>
+    <p class="info-vergeben" id="infoVergeben" hidden>Training bereits absolviert. Es wird ein zusätzliches Selfie hochgeladen.</p>
+    <div class="neuer-name">
+      <label for="neuerName" id="neuerLabel">Name hinzufügen</label>
+      <div class="neuer-name-zeile">
+        <input type="text" id="neuerName" maxlength="40" autocomplete="off">
+        <button type="button" class="btn linie" id="namHinzu">Hinzufügen</button>
+      </div>
+    </div>
+    <label for="foto">Selfie</label>
+    <div class="dateizeile">
+      <input type="file" id="foto" class="verborgen" accept="image/*" capture="user">
+      <label for="foto" class="btn linie dateiwahl">Datei hochladen</label>
+      <span class="dateiname" id="dateiname" aria-live="polite"></span>
+    </div>
+    <div class="zuschnitt" id="zuschnitt" hidden>
+      <p class="zu-hinweis">Ausschnitt festlegen. Der helle Bereich im Rahmen wird gespeichert (480 x 480 px). Rahmen verschieben oder Vergrößerung anpassen.</p>
+      <div class="zu-stage" id="zuStage">
+        <img id="zuBild" alt="Zuschnitt: Originalbild">
+        <div class="zu-fenster" id="zuFenster" tabindex="0" role="group" aria-label="Zuschnittbereich, mit Pfeiltasten verschiebbar"></div>
+      </div>
+      <label for="zuZoom">Vergrößerung</label>
+      <input type="range" id="zuZoom" min="1" max="3" step="0.05" value="1">
+    </div>
+    <p class="zu-hinweis" id="vorschauLabel" hidden>Ergebnis</p>
+    <img id="vorschau" class="vorschau" alt="Vorschau des Selfies">
+    <p class="fehler" id="fehler" role="alert"></p>
+    <div class="dialog-fuss">
+      <button type="button" class="btn linie" id="abbrechen">Abbrechen</button>
+      <button type="submit" class="btn" id="speichern">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const WOCHEN = [
+ {
+  "nr": 1,
+  "titel": "Grundlagenausdauer",
+  "start": "2027-02-01",
+  "ende": "2027-02-07",
+  "datum": "01.02. bis 07.02.2027",
+  "wochenziel": "Wieder in den Rhythmus kommen, die Dauerlaufbasis bei jedem Einzelnen feststellen und vor dem Hallenturnier frisch bleiben.",
+  "zusatz": "Sa 06.02. Hallenturnier. Kein Zusatztraining davor, Sonntag frei. Das Turnier zählt als Belastungsspitze der Woche.",
+  "einheiten": [
+   {
+    "id": "w1a",
+    "tag": "Di 02.02.",
+    "typ": "Einheit 1 · Lauf · 48 Min. · locker",
+    "titel": "Grundlagenlauf",
+    "ziel": "Ausdauer aufbauen.",
+    "ablauf": [
+     "30 Min. Dauerlauf am Stück im lockeren Tempo, gleichmäßig, kein Tempowechsel"
+    ],
+    "hinweis": "Wer nicht mehr locker reden kann, läuft langsamer. Wer 30 Minuten nicht durchhält, teilt in 4 x 6 Min. mit je 1 Min. Gehen."
+   },
+   {
+    "id": "w1b",
+    "tag": "Do 04.02.",
+    "typ": "Einheit 2 · Lauf · 35 Min. · moderat",
+    "titel": "Kurze Intervalle",
+    "ziel": "Erste Belastungsspitzen kontrolliert laufen.",
+    "ablauf": [
+     "6 x 200 m zügig, dazwischen je 2 Min. traben"
+    ],
+    "hinweis": "Am Samstag steht das Hallenturnier an. Wer sich am Donnerstag müde fühlt, läuft nur 4 x 200 m."
+   }
+  ]
+ },
+ {
+  "nr": 2,
+  "titel": "Grundlage und erste Intervalle",
+  "start": "2027-02-08",
+  "ende": "2027-02-14",
+  "datum": "08.02. bis 14.02.2027",
+  "wochenziel": "Dauerlauf auf gut 35 Minuten stabilisieren und 200-m-Wiederholungen gleichmäßig und sauber laufen.",
+  "einheiten": [
+   {
+    "id": "w2a",
+    "tag": "Di 09.02.",
+    "typ": "Einheit 1 · Lauf · 55 Min. · moderat",
+    "titel": "Dauerlauf",
+    "ziel": "Grundlage auf 35 Minuten heben.",
+    "ablauf": [
+     "35 Min. Dauerlauf am Stück, gleichmäßig"
+    ],
+    "hinweis": "Kein Endspurt. Wer nach hinten raus einbricht, war vorne zu schnell."
+   },
+   {
+    "id": "w2b",
+    "tag": "Do 11.02.",
+    "typ": "Einheit 2 · Lauf · 39 Min. · moderat",
+    "titel": "Intervalle 200 m",
+    "ziel": "Gleichmäßige Wiederholungen laufen.",
+    "ablauf": [
+     "8 x 200 m zügig, dazwischen je 90 Sek. traben"
+    ],
+    "hinweis": "Die letzte Wiederholung soll die schnellste sein, nicht die langsamste."
+   }
+  ]
+ },
+ {
+  "nr": 3,
+  "titel": "Längster Lauf bisher",
+  "start": "2027-02-15",
+  "ende": "2027-02-21",
+  "datum": "15.02. bis 21.02.2027",
+  "wochenziel": "Die Grundlage auf 40 Minuten Dauerlauf heben und mit 400-m-Strecken erstmals längere Tempostücke setzen.",
+  "einheiten": [
+   {
+    "id": "w3a",
+    "tag": "Di 16.02.",
+    "typ": "Einheit 1 · Lauf · 60 Min. · moderat",
+    "titel": "Langer Dauerlauf",
+    "ziel": "Längste Einheit des bisherigen Aufbaus.",
+    "ablauf": [
+     "40 Min. Dauerlauf, gleichmäßig"
+    ],
+    "hinweis": "Wer unterwegs gehen muss, verkürzt beim nächsten Mal um 5 Minuten, nicht das Tempo."
+   },
+   {
+    "id": "w3b",
+    "tag": "Do 18.02.",
+    "typ": "Einheit 2 · Lauf · 40 Min. · intensiv",
+    "titel": "Intervalle 400 m",
+    "ziel": "Erste längere Tempostücke setzen.",
+    "ablauf": [
+     "5 x 400 m zügig, dazwischen je 2 Min. traben"
+    ],
+    "hinweis": "Zügig heißt hörbare, aber kontrollierte Atmung. Kein Endspurt auf der letzten Wiederholung."
+   }
+  ]
+ },
+ {
+  "nr": 4,
+  "titel": "Frische vor dem Trainingslager",
+  "start": "2027-02-22",
+  "ende": "2027-02-28",
+  "datum": "22.02. bis 28.02.2027",
+  "wochenziel": "Mit frischen Beinen ins Trainingslager gehen und dort erstmals Spielpraxis sammeln, ohne zusätzliche Belastung davor.",
+  "zusatz": "Fr 26.02. bis So 28.02. Trainingslager. Der Donnerstag 25.02. bleibt trainingsfrei. Zwei bis drei Einheiten plus Spiel im Lager reichen: Freitag locker und Lauf-ABC, Samstag Aktivierung plus Spiel, Sonntag auslaufen. Kein Zusatzumfang aus diesem Plan.",
+  "einheiten": [
+   {
+    "id": "w4a",
+    "tag": "Di 23.02.",
+    "typ": "Einheit 1 · Lauf · 45 Min. · moderat",
+    "titel": "Intervalle 600 m mit Steigerungen",
+    "ziel": "Einzige Einheit vor dem Trainingslager.",
+    "ablauf": [
+     "4 x 600 m zügig, dazwischen je 2 Min. traben, zum Abschluss 2 Min. traben",
+     "3 Steigerungen zu 10 Sek. mit Rückweg im Gehen"
+    ],
+    "hinweis": "Letzter Trainingsreiz vor dem Lager. Ziel ist Spielbereitschaft, nicht Müdigkeit. Wer 600 m nicht durchhält, läuft 6 x 400 m."
+   }
+  ]
+ },
+ {
+  "nr": 5,
+  "titel": "Regeneration und Spritzigkeit",
+  "start": "2027-03-01",
+  "ende": "2027-03-07",
+  "datum": "01.03. bis 07.03.2027",
+  "wochenziel": "Regeneration nach dem Lager sichern und die Spritzigkeit mit vielen kurzen, sauberen Wiederholungen aufbauen.",
+  "einheiten": [
+   {
+    "id": "w5a",
+    "tag": "Di 02.03.",
+    "typ": "Einheit 1 · Lauf · 50 Min. · locker",
+    "titel": "Regeneration",
+    "ziel": "Nach dem Lager bewusst entlasten.",
+    "ablauf": [
+     "30 Min. sehr lockerer Dauerlauf, bei Bedarf mit 2 Gehpausen"
+    ],
+    "hinweis": "Bei schweren Beinen nur spazieren gehen. Die Einheit dient der Regeneration, nicht dem Aufbau."
+   },
+   {
+    "id": "w5b",
+    "tag": "Do 04.03.",
+    "typ": "Einheit 2 · Lauf · 47 Min. · intensiv",
+    "titel": "Kurze Intervalle und Sprints",
+    "ziel": "Spritzigkeit aufbauen.",
+    "ablauf": [
+     "10 x 200 m zügig, dazwischen 60 bis 90 Sek. traben",
+     "3 x 30 m Sprints mit Rückweg im Gehen"
+    ],
+    "hinweis": "Sprints sind Techniktraining, kein Wettkampf. Bei den letzten Wiederholungen zählt saubere Technik mehr als Tempo."
+   }
+  ]
+ },
+ {
+  "nr": 6,
+  "titel": "Höchster Umfang",
+  "start": "2027-03-08",
+  "ende": "2027-03-14",
+  "datum": "08.03. bis 14.03.2027",
+  "wochenziel": "Höchster Wochenumfang des Plans mit stabiler Grundlage und längeren Tempostücken.",
+  "einheiten": [
+   {
+    "id": "w6a",
+    "tag": "Di 09.03.",
+    "typ": "Einheit 1 · Lauf · 65 Min. · moderat",
+    "titel": "Langer Dauerlauf",
+    "ziel": "Längste Einheit des gesamten Plans.",
+    "ablauf": [
+     "45 Min. Dauerlauf, gleichmäßig"
+    ],
+    "hinweis": "Wer gehen muss, verkürzt beim nächsten Mal um 5 Minuten, nicht das Tempo. Kein Zusatzumfang in dieser Woche."
+   },
+   {
+    "id": "w6b",
+    "tag": "Do 11.03.",
+    "typ": "Einheit 2 · Lauf · 46 Min. · intensiv",
+    "titel": "Intervalle 800 m",
+    "ziel": "Längere Tempostücke halten.",
+    "ablauf": [
+     "4 x 800 m zügig, dazwischen je 2 Min. traben"
+    ],
+    "hinweis": "Die Pausen vollständig abwarten, sie sind Teil der Übung."
+   }
+  ]
+ },
+ {
+  "nr": 7,
+  "titel": "Tempo und Spritzigkeit",
+  "start": "2027-03-15",
+  "ende": "2027-03-21",
+  "datum": "15.03. bis 21.03.2027",
+  "wochenziel": "Tempo unter Dauerlaufbelastung halten und die Spritzigkeit mit kurzen Sprints auf den Punkt bringen.",
+  "einheiten": [
+   {
+    "id": "w7a",
+    "tag": "Di 16.03.",
+    "typ": "Einheit 1 · Lauf · 60 Min. · moderat",
+    "titel": "Tempowechsel im Dauerlauf",
+    "ziel": "Tempo unter Dauerlaufbelastung halten.",
+    "ablauf": [
+     "40 Min. Dauerlauf mit drei zügigen Abschnitten zu je 6 Min., dazwischen locker weiterlaufen"
+    ],
+    "hinweis": "Tempowechsel, kein Intervalltraining. Die zügigen Abschnitte bleiben kontrolliert."
+   },
+   {
+    "id": "w7b",
+    "tag": "Do 18.03.",
+    "typ": "Einheit 2 · Lauf · 43 Min. · intensiv",
+    "titel": "Kurze Intervalle und Sprints",
+    "ziel": "Schnellste Einheit des Plans.",
+    "ablauf": [
+     "6 x 300 m schnell, dazwischen je 2 Min. traben",
+     "4 x 30 m Sprints mit Rückweg im Gehen"
+    ],
+    "hinweis": "Volle Erholung zwischen den Wiederholungen. Wer müde wird, beendet die Einheit nach der aktuellen Wiederholung."
+   }
+  ]
+ },
+ {
+  "nr": 8,
+  "titel": "Reduziert in den Saisonstart",
+  "start": "2027-03-22",
+  "ende": "2027-03-28",
+  "datum": "22.03. bis 28.03.2027",
+  "wochenziel": "Mit reduziertem Umfang und wachen Beinen in guter Form in den Saisonstart gehen.",
+  "einheiten": [
+   {
+    "id": "w8a",
+    "tag": "Di 23.03.",
+    "typ": "Einheit 1 · Lauf · 55 Min. · moderat",
+    "titel": "Dauerlauf mit Steigerungen",
+    "ziel": "Frische halten, Umfang senken.",
+    "ablauf": [
+     "30 bis 35 Min. Dauerlauf",
+     "4 Steigerungen zu 10 Sek. mit Rückweg im Gehen"
+    ],
+    "hinweis": "Einzige nennenswerte Einheit der Woche. Keine neuen Inhalte, keine Maximaleinheit."
+   },
+   {
+    "id": "w8b",
+    "tag": "Do 25.03.",
+    "typ": "Einheit 2 · Lauf · 33 Min. · locker",
+    "titel": "Aktivierung",
+    "ziel": "Beine wach halten.",
+    "ablauf": [
+     "15 Min. lockerer Dauerlauf",
+     "3 Steigerungen zu 10 Sek."
+    ],
+    "hinweis": "Wer angeschlagen ist, kürzt auf 10 Minuten Gehen und Dehnen. Danach kein Zusatztraining mehr."
+   }
+  ]
+ }
+];
+
+const WOCHENTAG_START = new Date(2027, 1, 1);
+const PFEIL_LINKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const heute = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+
+function aktuellerIndex() {
+  const erster = parse(WOCHEN[0].start), letzter = parse(WOCHEN[WOCHEN.length - 1].ende);
+  if (heute < erster) return 0;
+  if (heute > letzter) return WOCHEN.length - 1;
+  const i = WOCHEN.findIndex(w => heute >= parse(w.start) && heute <= parse(w.ende));
+  return i >= 0 ? i : 0;
+}
+
+// Daten: Selfies und Namen. Mit FIREBASE_CONFIG gemeinsam für alle, sonst nur auf diesem Gerät.
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBBrm-nNBDtRgEUZHUcDTjN8vLc0lVk3n8",
+  authDomain: "usv-trainingsplan.firebaseapp.com",
+  projectId: "usv-trainingsplan",
+  storageBucket: "usv-trainingsplan.firebasestorage.app",
+  messagingSenderId: "356299228135",
+  appId: "1:356299228135:web:0e50e62d0a8d8787d9b342"
+};
+const FIREBASE_VERSION = "10.12.2";
+const SPIELER_BASIS = [
+  "Klemens Pollak", "René Edinger", "Johannes Hahn", "Simon Hobiger", "Anton Hochstöger", "Bernd Weber",
+  "Christoph Rauch", "Christoph Schäfer", "Christoph Sulzbachner", "Daniel Berger", "Dominik Hipp",
+  "Florian Tüchler", "Florian Wachter", "Gregor Koppensteiner", "Johannes Wachter", "Jonathan Grübl",
+  "Laurent Renk", "Lukas Brandweiner", "Lukas Weigl-Pollack", "Marius Piringer", "Martin Habinger",
+  "Martin Stiedl", "Martin Süß", "Matthias Grübl", "Michael Berger", "Michael Sulzbachner", "Paul Sauer",
+  "Sebastian Sauer", "Thomas Faltin", "Tobias Hackl", "Gabriel Pigall", "Gregor Hiemetzberger",
+  "Moritz Wiesmüller", "Bernhard Hochstöger", "Armin Ertl", "Niklas Eschelmüller", "Julian Winter",
+  "Christian Grahofer", "Gabriel Steffel"
+];
+const SPIELER_KEY = "usv-spieler-zusatz";
+
+let cache = [];          // Selfies: { id, name, einheitId, woche, src }
+let zusatzSpieler = [];  // zusätzlich angelegte Namen
+let fb = null;           // Firebase-Verbindung, nur wenn konfiguriert
+let datenFehler = false;
+
+let AKTUELL = -1;
+let idx = -1;
+let aktiveEinheit = null;
+let bildDaten = null;
+let auswahl = null;
+let listeOffen = false;
+let adminAktiv = false;
+let logoKlicks = [];
+const ADMIN_PASSWORT = "serienmeister";
+
+const $ = id => document.getElementById(id);
+
+const COOKIE_TAGE = 180;
+function setCookie(name, wert, tage) {
+  const ablauf = new Date(Date.now() + tage * 86400000).toUTCString();
+  const sicher = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=${encodeURIComponent(wert)}; expires=${ablauf}; path=/; SameSite=Lax${sicher}`;
+}
+function getCookie(name) {
+  const eintrag = document.cookie.split("; ").find(c => c.startsWith(name + "="));
+  return eintrag ? decodeURIComponent(eintrag.slice(name.length + 1)) : null;
+}
+// Speichert im Cookie. Lässt der Browser Cookies nicht zu (z. B. bei lokal geöffneter Datei), wird localStorage genutzt.
+function merkeWert(name, wert) {
+  setCookie(name, wert, COOKIE_TAGE);
+  if (getCookie(name) !== wert) {
+    try { localStorage.setItem("usv-" + name, wert); } catch (e) {}
+  }
+}
+function liesWert(name) {
+  const cookie = getCookie(name);
+  if (cookie !== null) return cookie;
+  try { return localStorage.getItem("usv-" + name); } catch (e) { return null; }
+}
+
+async function starteDaten() {
+  if (!FIREBASE_CONFIG) {
+    try { zusatzSpieler = JSON.parse(localStorage.getItem(SPIELER_KEY) || "[]"); } catch (e) { zusatzSpieler = []; }
+    return;
+  }
+  try {
+    const basis = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+    const [appMod, fsMod] = await Promise.all([
+      import(basis + "firebase-app.js"),
+      import(basis + "firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb = { db: fsMod.getFirestore(app), fs: fsMod };
+    fsMod.onSnapshot(fsMod.collection(fb.db, "selfies"), snap => {
+      cache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      aktualisiereAlles();
+    }, () => { datenFehler = true; aktualisiereAlles(); });
+    fsMod.onSnapshot(fsMod.collection(fb.db, "spieler"), snap => {
+      zusatzSpieler = snap.docs.map(d => d.data().name).filter(Boolean);
+      aktualisiereAlles();
+    }, () => { datenFehler = true; aktualisiereAlles(); });
+  } catch (e) {
+    datenFehler = true;
+    aktualisiereAlles();
+  }
+}
+
+async function speichereSelfie(eintrag) {
+  if (!fb) {
+    cache.push({ id: "lokal-" + Date.now() + "-" + Math.random().toString(36).slice(2), ...eintrag });
+    aktualisiereAlles();
+    return;
+  }
+  await fb.fs.addDoc(fb.fs.collection(fb.db, "selfies"), eintrag);
+}
+
+async function speichereSpieler(name) {
+  if (!fb) {
+    try { localStorage.setItem(SPIELER_KEY, JSON.stringify(zusatzSpieler)); } catch (e) {}
+    return;
+  }
+  await fb.fs.addDoc(fb.fs.collection(fb.db, "spieler"), { name });
+}
+
+function aktualisiereAlles() {
+  render();
+  if (!$("rangliste").hidden) renderRangliste();
+}
+
+function setzeAdmin(an) {
+  adminAktiv = an;
+  $("adminLeiste").hidden = !an;
+  aktualisiereAlles();
+}
+
+function oeffneAdminDialog() {
+  $("adminPw").value = "";
+  $("adminFehler").textContent = "";
+  $("adminDialog").hidden = false;
+  $("adminPw").focus();
+}
+
+function schliesseAdminDialog() {
+  $("adminDialog").hidden = true;
+  $("adminPw").value = "";
+}
+
+async function loescheSelfie(id) {
+  if (!confirm("Dieses Selfie entfernen?")) return;
+  if (!fb || id.startsWith("lokal-")) {
+    cache = cache.filter(p => p.id !== id);
+    aktualisiereAlles();
+    return;
+  }
+  try {
+    await fb.fs.deleteDoc(fb.fs.doc(fb.db, "selfies", id));
+  } catch (e) {
+    alert("Selfie konnte nicht entfernt werden.");
+  }
+}
+
+function wocheIstAktuell() { return AKTUELL >= 0 && idx === AKTUELL; }
+function uploadErlaubt() { return adminAktiv || wocheIstAktuell(); }
+function wocheNrFuer(einheitId) {
+  const w = WOCHEN.find(x => x.einheiten.some(e => e.id === einheitId));
+  return w ? w.nr : null;
+}
+
+function uploadsFuer(einheitId) { return cache.filter(p => p.einheitId === einheitId); }
+function hatHochgeladen(einheitId, name) {
+  return uploadsFuer(einheitId).some(p => p.name.toLowerCase() === name.toLowerCase());
+}
+
+function nachname(n) { const t = n.trim().split(/\s+/); return t[t.length - 1]; }
+function alleSpieler() {
+  const alle = [...SPIELER_BASIS];
+  zusatzSpieler.forEach(n => { if (!alle.some(x => x.toLowerCase() === n.toLowerCase())) alle.push(n); });
+  return alle.sort((a, b) => nachname(a).localeCompare(nachname(b), "de") || a.localeCompare(b, "de"));
+}
+
+// Verfügbar sind alle Einheiten ab dem Start ihrer Woche.
+function verfuegbareEinheiten() {
+  const jetzt = new Date();
+  return WOCHEN.filter(w => jetzt >= parse(w.start)).flatMap(w => w.einheiten);
+}
+
+// Aktuelle Woche: Beginn 00:00 Uhr am ersten Tag, Ende nach dem letzten Tag. Sonst -1.
+function aktuelleWocheIndex() {
+  const jetzt = new Date();
+  return WOCHEN.findIndex(w => {
+    const ende = parse(w.ende);
+    ende.setDate(ende.getDate() + 1);
+    return jetzt >= parse(w.start) && jetzt < ende;
+  });
+}
+function anzahlFuer(name, verf) {
+  const ids = new Set(verf.map(e => e.id));
+  return new Set(cache
+    .filter(p => p.name.toLowerCase() === name.toLowerCase() && ids.has(p.einheitId))
+    .map(p => p.einheitId)).size;
+}
+
+function render() {
+  AKTUELL = aktuelleWocheIndex();
+  if (idx < 0) idx = AKTUELL >= 0 ? AKTUELL : (new Date() < parse(WOCHEN[0].start) ? 0 : WOCHEN.length - 1);
+  $("zurueck").hidden = false;
+  $("weiter").hidden = false;
+  $("zurueck").disabled = idx <= 0;
+  $("weiter").disabled = idx >= WOCHEN.length - 1;
+
+  const w = WOCHEN[idx];
+  const istAktuell = AKTUELL >= 0 && idx === AKTUELL;
+  const darfHochladen = adminAktiv || istAktuell;
+  const vorStart = AKTUELL < 0 && new Date() < parse(WOCHEN[0].start);
+
+  $("wochentext").innerHTML =
+    `<div class="nr">Woche ${w.nr} von ${WOCHEN.length}</div>
+     <h2>${esc(w.titel)}</h2>
+     <div class="datum">${esc(w.datum)}</div>` +
+    (istAktuell ? `<span class="chip">Aktuelle Woche</span>` : "");
+
+  let hinweis;
+  if (adminAktiv) hinweis = "Adminbereich: Uploads in allen Wochen und Einheiten möglich.";
+  else if (istAktuell) hinweis = "Selfies können in dieser Woche hochgeladen werden.";
+  else if (vorStart) hinweis = "Uploads sind ab 01.02.2027, 00:00 Uhr möglich.";
+  else if (AKTUELL < 0) hinweis = "Der Plan ist beendet. Nur Einsicht möglich.";
+  else hinweis = "Nur Einsicht. Uploads sind nur in der aktuellen Woche möglich.";
+
+  const extra =
+    (w.wochenziel ? `<p class="hinweis-text"><strong>Wochenziel:</strong> ${esc(w.wochenziel)}</p>` : "") +
+    (w.zusatz ? `<p class="hinweis-text"><strong>Zusatztermin:</strong> ${esc(w.zusatz)}</p>` : "");
+
+  $("einheiten").innerHTML = `<p class="hinweis-upload">${hinweis}</p>` + extra + w.einheiten.map(e => {
+    const liste = uploadsFuer(e.id);
+    const kacheln = liste.length
+      ? `<div class="grid">${liste.map(p => `<div class="kachel"><img src="${p.src}" alt="Selfie von ${esc(p.name)}"><span title="${esc(p.name)}">${esc(p.name)}</span>${adminAktiv ? `<button type="button" class="admin-entf" data-entf="${p.id}">Entfernen</button>` : ""}</div>`).join("")}</div>`
+      : `<p class="leer">Noch keine Selfies für diese Einheit.</p>`;
+    const anzahl = new Set(liste.map(p => p.name.toLowerCase())).size;
+    const upload = `<button class="btn linie" type="button" data-upload="${e.id}" ${darfHochladen ? "" : "disabled"}>Training absolviert</button>`;
+    return `
+    <article class="einheit">
+      <div class="tag">${esc(e.tag)}</div>
+      <h3>${esc(e.titel)}</h3>
+      <p class="typ">${esc(e.typ)}</p>
+      <p class="ziel">${esc(e.ziel)}</p>
+      <details class="block">
+        <summary>Ablauf</summary>
+        <ul class="ablauf">${e.ablauf.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+        <p class="hinweis-text"><strong>Hinweis:</strong> ${esc(e.hinweis)}</p>
+      </details>
+      <div class="selfies">
+        <div class="selfies-kopf">
+          <h4>Erledigt (${anzahl})</h4>
+          ${upload}
+        </div>
+        ${kacheln}
+      </div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll("[data-upload]").forEach(b =>
+    b.addEventListener("click", () => oeffneDialog(b.dataset.upload)));
+}
+
+// Rangliste
+function rangdaten() {
+  const verf = verfuegbareEinheiten();
+  const zeilen = alleSpieler().map(n => ({ name: n, anzahl: anzahlFuer(n, verf) }));
+  zeilen.sort((a, b) => b.anzahl - a.anzahl || a.name.localeCompare(b.name, "de"));
+  let rang = 0, vorher = null;
+  zeilen.forEach((z, i) => {
+    if (z.anzahl !== vorher) { rang = i + 1; vorher = z.anzahl; }
+    z.rang = rang;
+  });
+  return { zeilen, gesamt: verf.length };
+}
+
+function renderRangliste() {
+  const { zeilen, gesamt } = rangdaten();
+  $("rangStand").textContent = gesamt
+    ? `Stand ${new Date().toLocaleDateString("de-AT")} · ${gesamt} verfügbare Einheiten`
+    : "Der Plan beginnt am 01.02.2027. Noch keine Einheit verfügbar.";
+  const hinweis = datenFehler
+    ? "Die gemeinsame Datenbank ist nicht erreichbar. Angezeigt werden die Daten dieses Geräts."
+    : (!fb ? "Vorschau ohne gemeinsame Datenbank: Die Rangliste zeigt nur Daten dieses Geräts." : "");
+  $("rangHinweis").textContent = hinweis;
+  $("rangHinweis").hidden = !hinweis;
+  $("rangBody").innerHTML = zeilen.map(z => {
+    const pro = gesamt ? Math.round(z.anzahl / gesamt * 100) : 0;
+    return `<tr>
+      <td class="r">${z.rang}</td>
+      <td><button type="button" class="rang-name" data-name="${esc(z.name)}">${esc(z.name)}</button></td>
+      <td><div class="fortschritt"><span class="balken" aria-hidden="true"><span style="width:${pro}%"></span></span><span class="zahl">${z.anzahl}/${gesamt}</span></div></td>
+    </tr>`;
+  }).join("");
+  $("rangBody").querySelectorAll("[data-name]").forEach(b =>
+    b.addEventListener("click", () => oeffneDetail(b.dataset.name)));
+}
+
+function oeffneDetail(name) {
+  const verf = verfuegbareEinheiten();
+  const anzahl = anzahlFuer(name, verf);
+  $("detail-titel").textContent = name;
+  $("detail-sub").textContent = `${anzahl} von ${verf.length} verfügbaren Einheiten absolviert`;
+  const inhalt = verf.map(e => {
+    const fotos = uploadsFuer(e.id).filter(p => p.name.toLowerCase() === name.toLowerCase());
+    if (!fotos.length) return "";
+    return `<section class="detail-einheit">
+      <h4>${esc(e.tag)} · ${esc(e.titel)}</h4>
+      <div class="grid">${fotos.map(p => `<div class="kachel"><img src="${p.src}" alt="Selfie von ${esc(name)}, ${esc(e.titel)}">${adminAktiv ? `<button type="button" class="admin-entf" data-entf="${p.id}">Entfernen</button>` : ""}</div>`).join("")}</div>
+    </section>`;
+  }).join("");
+  $("detail-inhalt").innerHTML = inhalt || '<p class="leer">Noch keine Einheit absolviert.</p>';
+  $("detailDialog").showModal();
+}
+$("detailSchliessen").addEventListener("click", () => $("detailDialog").close());
+
+function zeigeAnsicht(rang) {
+  $("ansTraining").setAttribute("aria-pressed", String(!rang));
+  $("ansRang").setAttribute("aria-pressed", String(rang));
+  $("rangliste").hidden = !rang;
+  document.querySelectorAll(".training-only").forEach(el => { el.hidden = rang; });
+  if (rang) renderRangliste();
+}
+$("ansTraining").addEventListener("click", () => zeigeAnsicht(false));
+$("ansRang").addEventListener("click", () => zeigeAnsicht(true));
+
+// Upload-Dialog
+function oeffneDialog(einheitId) {
+  if (!uploadErlaubt()) return;
+  const e = WOCHEN.flatMap(w => w.einheiten).find(x => x.id === einheitId);
+  aktiveEinheit = einheitId;
+  bildDaten = null;
+  const gespeichert = liesWert("usv_name");
+  auswahl = gespeichert && alleSpieler().includes(gespeichert) ? gespeichert : null;
+  $("dlg-sub").textContent = `${e.tag} · ${e.titel}`;
+  $("name").value = auswahl || "";
+  $("neuerName").value = "";
+  $("foto").value = "";
+  zuschnittZuruecksetzen();
+  $("dateiname").textContent = "";
+  $("vorschau").classList.remove("an");
+  $("vorschau").removeAttribute("src");
+  $("fehler").textContent = "";
+  listeOffen = !auswahl;
+  zeigeListe();
+  $("dialog").showModal();
+}
+
+function zeigeListe() {
+  const q = $("name").value.trim().toLowerCase();
+  const liste = alleSpieler().filter(n => n.toLowerCase().includes(q));
+  const ul = $("namensliste");
+  ul.hidden = !listeOffen;
+  ul.innerHTML = liste.length
+    ? liste.map(n => {
+        const klassen = ["namensoption"];
+        if (hatHochgeladen(aktiveEinheit, n)) klassen.push("vergeben");
+        if (auswahl === n) klassen.push("aktiv");
+        return `<li><button type="button" class="${klassen.join(" ")}" data-name="${esc(n)}">${esc(n)}</button></li>`;
+      }).join("")
+    : '<li class="leer-liste">Kein Name gefunden. Name unten hinzufügen.</li>';
+  ul.querySelectorAll("[data-name]").forEach(b =>
+    b.addEventListener("click", () => waehle(b.dataset.name)));
+  aktualisiereInfo();
+}
+
+function aktualisiereInfo() {
+  $("infoVergeben").hidden = !(auswahl && hatHochgeladen(aktiveEinheit, auswahl));
+  const gewaehlt = !!auswahl;
+  $("neuerName").disabled = gewaehlt;
+  $("namHinzu").disabled = gewaehlt;
+  $("neuerLabel").classList.toggle("gesperrt", gewaehlt);
+  $("auswahlEntfernen").hidden = !gewaehlt;
+}
+
+$("auswahlEntfernen").addEventListener("click", () => {
+  auswahl = null;
+  $("name").value = "";
+  listeOffen = true;
+  zeigeListe();
+  $("name").focus();
+});
+
+function waehle(n) {
+  auswahl = n;
+  merkeWert("usv_name", n);
+  $("name").value = n;
+  listeOffen = false;
+  zeigeListe();
+}
+
+$("name").addEventListener("focus", () => { listeOffen = true; zeigeListe(); });
+$("name").addEventListener("input", () => {
+  if ($("name").value !== auswahl) auswahl = null;
+  listeOffen = true;
+  zeigeListe();
+});
+$("name").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") {
+    const erster = document.querySelector("#namensliste [data-name]");
+    if (erster) { e.preventDefault(); erster.focus(); }
+  }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const erster = document.querySelector("#namensliste [data-name]");
+    if (erster && listeOffen) waehle(erster.dataset.name);
+  }
+});
+
+async function neuerSpieler() {
+  const n = $("neuerName").value.replace(/\s+/g, " ").trim();
+  if (n.length < 2) { $("fehler").textContent = "Bitte einen Namen eingeben."; return; }
+  if (alleSpieler().some(x => x.toLowerCase() === n.toLowerCase())) {
+    $("fehler").textContent = "Dieser Name ist bereits in der Liste.";
+    return;
+  }
+  zusatzSpieler.push(n);
+  $("neuerName").value = "";
+  $("fehler").textContent = "";
+  waehle(n);
+  try { await speichereSpieler(n); }
+  catch (e) { $("fehler").textContent = "Der Name konnte nicht gespeichert werden."; }
+}
+$("namHinzu").addEventListener("click", neuerSpieler);
+$("neuerName").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); neuerSpieler(); }
+});
+
+const ZU_AUSGABE = 480;
+const ZU_MAX_ANZEIGE = 300;
+let zu = null; // { img, url, f, W, H, side, left, top }
+
+function zuschnittZuruecksetzen() {
+  if (zu && zu.url) URL.revokeObjectURL(zu.url);
+  zu = null;
+  $("zuschnitt").hidden = true;
+  $("vorschau").classList.remove("an");
+  $("vorschau").removeAttribute("src");
+  $("vorschauLabel").hidden = true;
+  bildDaten = null;
+}
+
+function zuschnittOeffnen(datei) {
+  const url = URL.createObjectURL(datei);
+  const img = new Image();
+  img.onload = () => {
+    const maxAnzeige = Math.min(ZU_MAX_ANZEIGE, window.innerWidth - 110);
+    const f = Math.min(maxAnzeige / img.naturalWidth, maxAnzeige / img.naturalHeight);
+    const W = img.naturalWidth * f, H = img.naturalHeight * f;
+    zu = { img, url, f, W, H, side: Math.min(W, H), left: 0, top: 0 };
+    zu.left = (W - zu.side) / 2;
+    zu.top = (H - zu.side) / 2;
+    $("zuBild").src = url;
+    $("zuBild").style.width = W + "px";
+    $("zuBild").style.height = H + "px";
+    $("zuStage").style.width = W + "px";
+    $("zuStage").style.height = H + "px";
+    $("zuZoom").value = 1;
+    $("zuschnitt").hidden = false;
+    $("vorschauLabel").hidden = false;
+    zuAnwenden();
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    zuschnittZuruecksetzen();
+    $("fehler").textContent = "Das Bild konnte nicht gelesen werden.";
+  };
+  img.src = url;
+}
+
+function zuKlemmen() {
+  zu.side = Math.min(zu.W, zu.H) / Number($("zuZoom").value);
+  zu.left = Math.min(Math.max(zu.left, 0), zu.W - zu.side);
+  zu.top = Math.min(Math.max(zu.top, 0), zu.H - zu.side);
+}
+
+function zuPositionieren() {
+  const el = $("zuFenster");
+  el.style.width = zu.side + "px";
+  el.style.height = zu.side + "px";
+  el.style.left = zu.left + "px";
+  el.style.top = zu.top + "px";
+}
+
+// Berechnet den Ausschnitt aus dem Originalbild und schreibt das Ergebnis in bildDaten
+function zuAnwenden() {
+  if (!zu) return;
+  zuKlemmen();
+  zuPositionieren();
+  const q = 1 / zu.f;
+  const c = document.createElement("canvas");
+  c.width = ZU_AUSGABE;
+  c.height = ZU_AUSGABE;
+  c.getContext("2d").drawImage(zu.img, zu.left * q, zu.top * q, zu.side * q, zu.side * q, 0, 0, ZU_AUSGABE, ZU_AUSGABE);
+  bildDaten = c.toDataURL("image/jpeg", 0.85);
+  $("vorschau").src = bildDaten;
+  $("vorschau").classList.add("an");
+  $("fehler").textContent = "";
+}
+
+$("foto").addEventListener("change", e => {
+  const datei = e.target.files[0];
+  $("dateiname").textContent = datei ? datei.name : "";
+  zuschnittZuruecksetzen();
+  if (!datei) return;
+  if (!datei.type.startsWith("image/")) {
+    $("fehler").textContent = "Bitte ein Bild auswählen.";
+    return;
+  }
+  zuschnittOeffnen(datei);
+});
+
+$("zuZoom").addEventListener("input", () => {
+  if (!zu) return;
+  const cx = zu.left + zu.side / 2, cy = zu.top + zu.side / 2;
+  zu.side = Math.min(zu.W, zu.H) / Number($("zuZoom").value);
+  zu.left = cx - zu.side / 2;
+  zu.top = cy - zu.side / 2;
+  zuAnwenden();
+});
+
+let zuZiehen = null;
+$("zuFenster").addEventListener("pointerdown", e => {
+  if (!zu) return;
+  zuZiehen = { x: e.clientX, y: e.clientY, l: zu.left, t: zu.top };
+  e.currentTarget.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+$("zuFenster").addEventListener("pointermove", e => {
+  if (!zuZiehen || !zu) return;
+  zu.left = zuZiehen.l + e.clientX - zuZiehen.x;
+  zu.top = zuZiehen.t + e.clientY - zuZiehen.y;
+  zuKlemmen();
+  zuPositionieren();
+});
+["pointerup", "pointercancel"].forEach(t => $("zuFenster").addEventListener(t, () => {
+  if (!zuZiehen) return;
+  zuZiehen = null;
+  zuAnwenden();
+}));
+$("zuFenster").addEventListener("keydown", e => {
+  if (!zu) return;
+  const schritt = e.shiftKey ? 20 : 5;
+  const richtung = { ArrowLeft: [-schritt, 0], ArrowRight: [schritt, 0], ArrowUp: [0, -schritt], ArrowDown: [0, schritt] }[e.key];
+  if (!richtung) return;
+  e.preventDefault();
+  zu.left += richtung[0];
+  zu.top += richtung[1];
+  zuAnwenden();
+});
+
+$("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  let name = auswahl;
+  if (!name) {
+    const eingabe = $("name").value.trim().toLowerCase();
+    name = alleSpieler().find(n => n.toLowerCase() === eingabe) || null;
+  }
+  if (!name) { $("fehler").textContent = "Bitte einen Namen aus der Liste wählen."; return; }
+  if (!bildDaten) { $("fehler").textContent = "Bitte ein Selfie auswählen."; return; }
+  if (!uploadErlaubt()) { $("fehler").textContent = "Uploads sind nur in der aktuellen Woche möglich."; return; }
+  const btn = $("speichern");
+  btn.disabled = true;
+  try {
+    await speichereSelfie({ name, einheitId: aktiveEinheit, woche: wocheNrFuer(aktiveEinheit), src: bildDaten });
+    $("dialog").close();
+  } catch (err) {
+    $("fehler").textContent = "Das Selfie konnte nicht gespeichert werden. Bitte erneut versuchen.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("abbrechen").addEventListener("click", () => $("dialog").close());
+
+$("zurueck").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+$("weiter").addEventListener("click", () => { if (idx < WOCHEN.length - 1) { idx++; render(); } });
+$("usvLogo").addEventListener("click", () => {
+  const jetzt = Date.now();
+  logoKlicks = logoKlicks.filter(t => jetzt - t < 4000);
+  logoKlicks.push(jetzt);
+  if (logoKlicks.length >= 5) {
+    logoKlicks = [];
+    if (!adminAktiv) oeffneAdminDialog();
+  }
+});
+$("adminAbbrechen").addEventListener("click", schliesseAdminDialog);
+$("adminDialog").addEventListener("click", e => { if (e.target === $("adminDialog")) schliesseAdminDialog(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("adminDialog").hidden) schliesseAdminDialog(); });
+$("adminForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("adminPw").value.trim() === ADMIN_PASSWORT) {
+    schliesseAdminDialog();
+    setzeAdmin(true);
+  } else {
+    $("adminFehler").textContent = "Passwort nicht korrekt.";
+    $("adminPw").select();
+  }
+});
+$("adminVerlassen").addEventListener("click", () => setzeAdmin(false));
+$("einheiten").addEventListener("click", e => {
+  const b = e.target.closest("[data-entf]");
+  if (b) loescheSelfie(b.dataset.entf);
+});
+render();
+starteDaten();
+// Wochenwechsel um 00:00 Uhr automatisch übernehmen
+setInterval(() => { if (aktuelleWocheIndex() !== AKTUELL) { idx = -1; aktualisiereAlles(); } }, 60000);
+</script>
+<script>
+(function(){
+  var KEY = "usv-trainingsplan-freigabe";
+  var PASSWORT = "usv";
+  var gate = document.getElementById("gate");
+  var eingabe = document.getElementById("passwort");
+  var fehler = document.getElementById("gateFehler");
+  document.getElementById("gateLogo").src = document.querySelector("header.kopf img").src;
+  function entsperren(){ gate.classList.add("zu"); }
+  if (liesWert("usv_angemeldet") === "1") entsperren();
+  document.getElementById("gateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (eingabe.value.trim() === PASSWORT) {
+      merkeWert("usv_angemeldet", "1");
+      eingabe.value = "";
+      fehler.textContent = "";
+      entsperren();
+    } else {
+      fehler.textContent = "Passwort nicht korrekt.";
+      eingabe.select();
+    }
+  });
+  if (!gate.classList.contains("zu")) eingabe.focus();
+})();
+</script>
+</body>
+</html>
